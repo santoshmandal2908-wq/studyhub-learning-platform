@@ -1,3 +1,49 @@
+<?php
+  require_once 'functions.php';
+
+  $featuredCourses = [
+    [
+      "title" => "Web Development",
+      "description" => "Learn HTML, CSS and JavaScript and build responsive websites from scratch.",
+      "image" => "images/web-dev.jpg",
+      "alt" => "Laptop showing web development code",
+      "category" => ["Level" => "Beginner", "Length" => "6 weeks"],
+      "link" => "https://developer.mozilla.org/en-US/docs/Learn",
+      "linkText" => "Open MDN Learn"
+    ],
+    [
+      "title" => "Python Basics",
+      "description" => "Variables, loops, functions and simple projects for beginners.",
+      "image" => "images/python.jpg",
+      "alt" => "Python programming on a computer screen",
+      "category" => ["Level" => "Beginner", "Length" => "5 weeks"],
+      "link" => "https://docs.python.org/3/tutorial/",
+      "linkText" => "Python Tutorial"
+    ],
+    [
+      "title" => "Java Programming",
+      "description" => "Object-oriented programming, classes and objects explained step by step.",
+      "image" => "images/java.jpg",
+      "alt" => "Java code written in a code editor",
+      "category" => ["Level" => "Intermediate", "Length" => "8 weeks"],
+      "link" => "https://dev.java/learn/",
+      "linkText" => "Learn Java"
+    ],
+    [
+      "title" => "Computational Mathematics",
+      "description" => "Numerical methods and problem solving using Python.",
+      "image" => "images/math.jpg",
+      "alt" => "Mathematics formulas written on a board",
+      "category" => ["Level" => "Intermediate", "Length" => "6 weeks"],
+      "link" => "#tutorials",
+      "linkText" => "See tutorials"
+    ]
+  ];
+
+  $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+  $courseSummaries = getCourseSummaries($featuredCourses);
+  $totalWeeks = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,6 +68,7 @@
       <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#courses">Courses</a></li>
+        <li><a href="#overview">Overview</a></li>
         <li><a href="#tutorials">Tutorials</a></li>
         <li><a href="#media">Video &amp; Audio</a></li>
         <li><a href="#announcements">Announcements</a></li>
@@ -53,40 +100,48 @@
       <section id="courses">
         <h2>Popular Courses</h2>
         <div class="card-grid">
-
-          <article class="card featured">
-            <img src="images/web-dev.jpg"
-                 alt="Laptop showing web development code">
-            <h3>Web Development</h3>
-            <p>Learn HTML, CSS and JavaScript and build responsive websites from scratch.</p>
-            <a class="btn" href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener">Open MDN Learn</a>
-          </article>
-
-          <article class="card">
-            <img src="images/python.jpg"
-                 alt="Python programming on a computer screen">
-            <h3>Python Basics</h3>
-            <p>Variables, loops, functions and simple projects for beginners.</p>
-            <a class="btn" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Python Tutorial</a>
-          </article>
-
-          <article class="card">
-            <img src="images/java.jpg"
-                 alt="Java code written in a code editor">
-            <h3>Java Programming</h3>
-            <p>Object-oriented programming, classes and objects explained step by step.</p>
-            <a class="btn" href="https://dev.java/learn/" target="_blank" rel="noopener">Learn Java</a>
-          </article>
-
-          <article class="card">
-            <img src="images/math.jpg"
-                 alt="Mathematics formulas written on a board">
-            <h3>Computational Mathematics</h3>
-            <p>Numerical methods and problem solving using Python.</p>
-            <a class="btn" href="#tutorials">See tutorials</a>
-          </article>
-
+          <?php foreach ($featuredCourses as $index => $course): ?>
+            <article class="card<?= $index === 0 ? ' featured' : '' ?>">
+              <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <p class="meta">
+                <span class="badge"><?= $course["category"]["Level"] ?></span>
+                <span class="badge"><?= $course["category"]["Length"] ?></span>
+              </p>
+              <a class="btn" href="<?= $course["link"] ?>"><?= $course["linkText"] ?></a>
+            </article>
+          <?php endforeach; ?>
         </div>
+      </section>
+
+      <!-- Course overview -->
+      <section id="overview">
+        <h2>Course Overview</h2>
+
+        <h3>Beginner Courses</h3>
+        <div class="card-grid">
+          <?php foreach ($beginnerCourses as $course): ?>
+            <article class="card">
+              <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <p class="meta">
+                <span class="badge"><?= $course["category"]["Level"] ?></span>
+                <span class="badge"><?= $course["category"]["Length"] ?></span>
+              </p>
+            </article>
+          <?php endforeach; ?>
+        </div>
+
+        <h3 class="subheading">Courses at a Glance</h3>
+        <ul class="summary-list">
+          <?php foreach ($courseSummaries as $summary): ?>
+            <li><?= $summary ?></li>
+          <?php endforeach; ?>
+        </ul>
+
+        <p class="total">Total study time: <?= formatDuration($totalWeeks) ?></p>
       </section>
 
       <!-- Tutorials -->
@@ -194,7 +249,7 @@
         <p>Email: santoshmandal2908@gmail.com</p>
       </section>
     </div>
-    <p class="copyright">&copy; 2026 StudyHub. Built for Week 1 Workshop.</p>
+    <p class="copyright">&copy; 2026 StudyHub. Built for Week 02 Workshop.</p>
   </footer>
 
 </body>
